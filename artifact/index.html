@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sverka — demo: checking claims during a call</title>
+    <meta name="claude:search" content="Interactive mock-up of the Sverka window: during a meeting it shows a live transcript, highlights claims that disagree with company data and suggests follow-up questions. The demo plays back a recorded meeting with fictional people and figures on a drawn Mac desktop next to a video-call window; there is also a window-only view. Interface prototype, mock, demo version, meeting fact-checking." />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="desktop.css" />
+    <style>
+      /* Caption and view switch — only for this demo page. */
+      .demo-caption {
+        position: absolute;
+        left: 48px;
+        bottom: 66px;
+        max-width: 560px;
+        color: rgb(255 255 255 / 0.92);
+        font-size: 12px;
+        line-height: 1.4;
+        text-shadow: 0 1px 6px rgb(0 0 0 / 0.35);
+      }
+      /* On this page the demo controls take the place of the Dock. */
+      .dock {
+        display: none;
+      }
+      .view-switch {
+        display: inline-flex;
+        padding: 2px;
+        border-radius: 999px;
+        background: rgb(120 120 128 / 0.16);
+      }
+      .demo-bar .view-switch button {
+        background: transparent;
+      }
+      .demo-bar .view-switch button[aria-pressed="true"] {
+        background: #fff;
+        box-shadow: 0 1px 3px rgb(0 0 0 / 0.14);
+      }
+      .demo-bar .sep {
+        width: 1px;
+        height: 16px;
+        background: rgb(0 0 0 / 0.15);
+      }
+
+      /* Window-only view: no desktop, the window fills the page. */
+      body.view-window .menubar,
+      body.view-window .call,
+      body.view-window .dock,
+      body.view-window .demo-caption {
+        display: none;
+      }
+      body.view-window .desktop {
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        background: #e9e9ec;
+      }
+      body.view-window .panel {
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: calc(100% - 44px);
+      }
+      body.view-window .demo-float {
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 44px;
+        padding: 0 12px;
+        border-radius: 0;
+        box-shadow: none;
+        background: #e9e9ec;
+        border-top: 0.5px solid rgb(0 0 0 / 0.12);
+        overflow-x: auto;
+        white-space: nowrap;
+      }
+    </style>
+  </head>
+  <body>
+    <!--
+      DEMO MOCK-UP. The Mac desktop and the call window are drawn for the demo: this is not the real Zoom and not a screenshot.
+      Lines, figures and "checks" are pre-recorded (mock.js); the people and the company are fictional.
+      What is shown is the Sverka window interface: the transcript feed, highlighting of problem claims, questions.
+    -->
+    <div class="stage">
+      <div class="desktop" id="desktop">
+        <div class="menubar">
+          <b>zoom.us</b><span>Meeting</span><span>Edit</span><span>View</span><span>Window</span><span>Help</span>
+          <span class="menubar-right">
+            <span class="menubar-app" title="Sverka is running"><i></i>Sverka</span>
+            <span id="menubar-clock"></span>
+          </span>
+        </div>
+
+        <!-- Call window (mock) -->
+        <div class="call">
+          <div class="call-title">
+            <div class="lights"><i></i><i></i><i></i></div>
+            <span>Zoom — Executive meeting</span>
+            <span class="call-rec"><i></i>Recording and transcribing</span>
+          </div>
+          <div class="call-grid" id="call-grid">
+            <div class="tile" data-id="sergey" style="--a:#5ac8fa;--b:#007aff"><span class="mono">SV</span><span class="name">Sergey Volkov (you)</span></div>
+            <div class="tile" data-id="igor" style="--a:#ffb340;--b:#ff6b00"><span class="mono">IS</span><span class="name">Igor Sokolov</span></div>
+            <div class="tile" data-id="anna" style="--a:#63e6be;--b:#0ca678"><span class="mono">AB</span><span class="name">Anna Belova</span></div>
+            <div class="tile" data-id="marina" style="--a:#da8fff;--b:#8944ab"><span class="mono">MO</span><span class="name">Marina Orlova</span></div>
+            <div class="tile" data-id="oleg" style="--a:#ff8fa3;--b:#d6336c"><span class="mono">OT</span><span class="name">Oleg Tarasov</span></div>
+          </div>
+          <div class="call-bar">
+            <span class="ctl"><i></i>Audio</span>
+            <span class="ctl"><i></i>Video</span>
+            <span class="ctl"><i></i>Participants · 5</span>
+            <span class="ctl"><i></i>Chat</span>
+            <span class="ctl share"><i></i>Share</span>
+            <span class="ctl"><i></i>Reactions</span>
+            <span class="end">End</span>
+          </div>
+        </div>
+
+        <!-- Sverka window -->
+        <div class="panel"><div id="app" class="glass chrome"></div></div>
+
+        <div class="dock" aria-hidden="true">
+          <i style="--c:#3b82f6"></i><i style="--c:#22c55e"></i><i style="--c:#f59e0b"></i><i style="--c:#0ea5e9"></i><i style="--c:#ef4444"></i><i style="--c:#8b5cf6"></i>
+          <span></span>
+          <i style="--c:#2d8cff" class="running"></i><i style="--c:#111827" class="running"></i>
+        </div>
+
+        <p class="demo-caption">
+          Demo mock-up. On the right is the Sverka window: it listens to the meeting, checks what is said against company data and suggests questions.
+          Lines, figures and checks are pre-recorded, the people and the company are fictional; the desktop and the call window are drawn.
+        </p>
+
+        <div class="demo-bar demo-float">
+          <span class="demo-tag">Demo</span>
+          <span class="view-switch" role="group" aria-label="View">
+            <button id="view-desktop" aria-pressed="true">On the desktop</button>
+            <button id="view-window" aria-pressed="false">Window only</button>
+          </span>
+          <span class="sep"></span>
+          <button id="demo-toggle">Pause</button>
+          <button id="demo-restart">Restart</button>
+          <button id="demo-all">Show all</button>
+          <select id="demo-speed" aria-label="Speed">
+            <option value="1">1×</option>
+            <option value="2">2×</option>
+            <option value="4">4×</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <script src="mock.js"></script>
+    <script src="app.js"></script>
+    <script>
+      const desktop = document.getElementById("desktop");
+      const app = document.getElementById("app");
+
+      // The desktop mock-up is drawn at 1440×900 and scaled to fit the page.
+      function fit() {
+        if (document.body.classList.contains("view-window")) {
+          desktop.style.transform = "none";
+          return;
+        }
+        const scale = Math.min(innerWidth / 1440, innerHeight / 900);
+        desktop.style.transform = `translate(-50%, -50%) scale(${scale})`;
+      }
+
+      // Two views, each with its own link: #desktop — on the desktop, #window — window only.
+      function setView(view) {
+        const windowOnly = view === "window";
+        document.body.classList.toggle("view-window", windowOnly);
+        app.classList.toggle("glass", !windowOnly);
+        app.classList.toggle("chrome", !windowOnly);
+        document.getElementById("view-desktop").setAttribute("aria-pressed", String(!windowOnly));
+        document.getElementById("view-window").setAttribute("aria-pressed", String(windowOnly));
+        fit();
+      }
+      function viewFromHash() {
+        if (location.hash === "#window") return "window";
+        if (location.hash === "#desktop") return "desktop";
+        return innerWidth < 760 ? "window" : "desktop"; // on a phone the desktop is too small
+      }
+      document.getElementById("view-desktop").addEventListener("click", () => (location.hash = "desktop"));
+      document.getElementById("view-window").addEventListener("click", () => (location.hash = "window"));
+      addEventListener("hashchange", () => setView(viewFromHash()));
+      addEventListener("resize", fit);
+      setView(viewFromHash());
+
+      document.getElementById("menubar-clock").textContent = new Date().toLocaleString("en-US", { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+
+      // Whoever is speaking is highlighted in the call window.
+      const tiles = document.getElementById("call-grid");
+      addEventListener("callcheck:event", (e) => {
+        const ev = e.detail;
+        if (ev.type !== "partial" && ev.type !== "utterance" && ev.type !== "reset") return;
+        for (const t of tiles.children) t.classList.toggle("speaking", ev.type === "partial" && t.dataset.id === ev.utterance.speaker);
+      });
+    </script>
+  </body>
+</html>

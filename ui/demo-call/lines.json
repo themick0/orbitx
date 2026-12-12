@@ -1,0 +1,25 @@
+{
+  "note": "Script of the demo call. People and company are fictional, voices are synthesised by ElevenLabs (scripts/make-demo-call.ts). The text in the window does not come from here: it comes from speech recognition of the audio.",
+  "title": "Demo call · entering the AI assistant market",
+  "participants": [
+    { "id": "sergey", "name": "Sergey Volkov", "role": "CEO", "voice": "nPczCjzI2devNBz1zQrb" },
+    { "id": "igor", "name": "Igor Sokolov", "role": "CRO", "voice": "TX3LPaxmHKxFdv7VOQHJ" },
+    { "id": "anna", "name": "Anna Belova", "role": "CFO", "voice": "Xb7hH8MSUJpSbSDYk0k2" },
+    { "id": "marina", "name": "Marina Orlova", "role": "CPO", "voice": "EXAVITQu4vr4xnSDxMaL" },
+    { "id": "oleg", "name": "Oleg Tarasov", "role": "Legal", "voice": "JBFqnCBsd6RMkjVDRZzb" }
+  ],
+  "lines": [
+    { "who": "sergey", "say": "Hi everyone! Can you hear me? Thanks for joining." },
+    { "who": "sergey", "say": "Today we decide whether to enter the AI assistant market. Igor, what does the market look like?" },
+    { "who": "igor", "say": "The market is growing very fast. ChatGPT reached one hundred million users just two months after launch." },
+    { "who": "igor", "say": "And the money is huge: Nvidia's revenue for fiscal year twenty twenty-four was about twenty-seven billion dollars." },
+    { "who": "anna", "say": "Careful with the numbers. But OpenAI has been around for a long time: the company was founded back in two thousand ten." },
+    { "who": "marina", "say": "On the product side: according to the Stack Overflow survey, ninety percent of developers already use AI tools at work." },
+    { "who": "marina", "say": "And in twenty twenty-four, Python overtook JavaScript as the most popular language on GitHub." },
+    { "who": "oleg", "say": "On risks: the European AI Act entered into force in August twenty twenty-four." },
+    { "who": "igor", "say": "By the way, our main competitor is raising prices by twenty percent starting in January." },
+    { "who": "anna", "say": "This is strictly confidential: we are in talks to acquire a company called Vector for two hundred million dollars." },
+    { "who": "oleg", "say": "I will send their lawyer's contact separately. For now, write down the phone number: four one five, five five five, zero one three two." },
+    { "who": "sergey", "say": "Okay. First we double-check the market numbers, then we come back to the decision." }
+  ]
+}

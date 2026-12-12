@@ -1,0 +1,693 @@
+/* OrbitX v2: the look of the pitch deck. Near-black surface, heavy tight headlines, grey secondary text,
+   and four verdict tones: green (matches), amber (contradicted by the web), coral (conflicts with company data), grey (neutral). */
+
+:root {
+  --bg: #0d1317;
+  --surface: #141b21;
+  --surface-2: #1a232b;
+  --line: rgb(255 255 255 / 0.09);
+  --line-strong: rgb(255 255 255 / 0.16);
+  --text: #f3f5f7;
+  --text-2: #a3acb8;
+  --text-3: #6d7783;
+  --ok: #4ecb71;
+  --warn: #f5a623;
+  --bad: #f2695c;
+  --none: #7d8794;
+  --accent: #8fa8ff;
+  color-scheme: dark;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+body {
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  color: var(--text);
+  font: 14px/1.45 Inter, -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+.ox {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(340px, 420px);
+}
+.ox .t-ok { --tone: var(--ok); }
+.ox .t-warn { --tone: var(--warn); }
+.ox .t-bad { --tone: var(--bad); }
+.ox .t-none { --tone: var(--none); }
+
+/* ---------- call ---------- */
+.ox-stage {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  padding: 18px 20px 16px;
+  gap: 14px;
+}
+.ox-top {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.ox-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 19px;
+  letter-spacing: -0.03em;
+}
+.ox-brand svg {
+  width: 22px;
+  height: 22px;
+}
+.ox-brand b {
+  font-weight: 800;
+}
+.ox-meeting {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--text-2);
+}
+.ox-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--text-2);
+  font-variant-numeric: tabular-nums;
+  font-size: 13px;
+}
+.ox-live i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--bad);
+  animation: ox-pulse 1.6s ease-in-out infinite;
+}
+.ox-live.off i {
+  background: var(--text-3);
+  animation: none;
+}
+
+.ox-grid {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: minmax(0, 1fr);
+  gap: 6px;
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: #0a0f12;
+}
+.ox-grid[data-count="1"] { grid-template-columns: 1fr; }
+.ox-grid[data-count="5"],
+.ox-grid[data-count="6"] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.ox-tile {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 84px;
+  border-radius: 11px;
+  background: var(--surface-2);
+  box-shadow: inset 0 0 0 1px var(--line);
+  transition: box-shadow 0.2s;
+}
+.ox-tile.speaking {
+  box-shadow: inset 0 0 0 2px var(--ok);
+}
+.ox-avatar {
+  display: grid;
+  place-items: center;
+  width: clamp(44px, 9vh, 76px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--c);
+  color: #fff;
+  font-size: clamp(18px, 3.6vh, 30px);
+  font-weight: 600;
+}
+.ox-avatar.small {
+  width: 26px;
+  font-size: 12px;
+  flex: none;
+}
+.ox-name {
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: rgb(255 255 255 / 0.1);
+  font-size: 12px;
+}
+.ox-name small {
+  margin-left: 6px;
+  color: var(--text-2);
+  font-size: 11px;
+}
+.ox-tile-dots {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: flex;
+  gap: 4px;
+}
+.ox-tile-dots i,
+.ox-dot,
+.ox-stat i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--tone);
+  flex: none;
+}
+/* Amber is drawn as a ring, as on the deck. */
+.t-warn.ox-stat i,
+.ox-tile-dots i.t-warn,
+.t-warn .ox-dot {
+  background: none;
+  box-shadow: inset 0 0 0 2px var(--tone);
+}
+
+.ox-caption {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  min-height: 46px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: var(--surface);
+  font-size: 15px;
+  line-height: 1.5;
+}
+.ox-caption b {
+  flex: none;
+  color: var(--text-2);
+  font-weight: 600;
+}
+.ox-caption-idle,
+.ox-empty {
+  color: var(--text-3);
+}
+.ox-empty {
+  margin: 8px 2px;
+}
+.ox-wave {
+  display: inline-flex;
+  gap: 3px;
+  align-items: center;
+  height: 14px;
+}
+.ox-wave i {
+  width: 3px;
+  height: 100%;
+  border-radius: 2px;
+  background: var(--ok);
+  animation: ox-wave 0.9s ease-in-out infinite;
+}
+.ox-wave i:nth-child(2) { animation-delay: 0.15s; }
+.ox-wave i:nth-child(3) { animation-delay: 0.3s; }
+
+.ox-hl {
+  background: none;
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--tone);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+.ox-hl.checking {
+  text-decoration-style: dotted;
+}
+.ox-tag {
+  display: inline-block;
+  padding: 0 6px;
+  border-radius: 5px;
+  background: rgb(255 255 255 / 0.1);
+  color: var(--text-2);
+  font-size: 0.86em;
+}
+
+/* ---------- fact-check panel ---------- */
+.ox-panel {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  border-left: 1px solid var(--line);
+  background: var(--bg);
+}
+.ox-summary {
+  padding: 20px 20px 14px;
+}
+.ox-eyebrow {
+  color: var(--text-2);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.ox-headline {
+  margin-top: 6px;
+  font-size: 34px;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+}
+.dim {
+  color: var(--text-3);
+}
+.ox-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  margin-top: 12px;
+  color: var(--text-2);
+  font-size: 12.5px;
+}
+.ox-stat {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.ox-stat b {
+  color: var(--text);
+  font-weight: 600;
+}
+.ox-stat.zero {
+  opacity: 0.45;
+}
+
+.ox-tabs {
+  display: flex;
+  gap: 4px;
+  padding: 0 20px;
+  border-bottom: 1px solid var(--line);
+}
+.ox-tabs button {
+  padding: 8px 2px;
+  margin-right: 16px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  color: var(--text-3);
+  font-weight: 500;
+}
+.ox-tabs button[aria-selected="true"] {
+  border-bottom-color: var(--text);
+  color: var(--text);
+}
+.ox-list {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 14px 20px 20px;
+  display: none;
+  flex-direction: column;
+  gap: 10px;
+}
+.ox-panel[data-tab="checks"] .ox-checks,
+.ox-panel[data-tab="transcript"] .ox-transcript {
+  display: flex;
+}
+
+.ox-card {
+  padding: 14px 16px;
+  border: 1px solid var(--line-strong);
+  border-radius: 14px;
+  background: var(--surface);
+}
+.ox-card.enter {
+  animation: ox-in 0.25s ease-out;
+}
+.ox-card.t-bad,
+.ox-card.t-warn {
+  border-color: color-mix(in srgb, var(--tone) 70%, transparent);
+}
+.ox-card.flash {
+  animation: ox-flash 1.2s ease-out;
+}
+.ox-card-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+}
+.ox-verdict {
+  color: var(--tone);
+  font-weight: 600;
+}
+.ox-by {
+  margin-left: auto;
+  color: var(--text-3);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.ox-spin {
+  display: inline-flex;
+  width: 14px;
+  height: 14px;
+  color: var(--accent);
+  animation: ox-spin 1.1s linear infinite;
+}
+.ox-spin svg {
+  width: 100%;
+  height: 100%;
+}
+.ox-hero {
+  margin-top: 8px;
+  font-size: 32px;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+  overflow-wrap: anywhere;
+}
+.ox-hero .was {
+  color: var(--text-3);
+  text-decoration: line-through;
+  text-decoration-thickness: 2px;
+}
+.ox-hero .arrow {
+  margin: 0 0.3em;
+  color: var(--text-3);
+  font-weight: 500;
+}
+.ox-hero.small {
+  font-size: 17px;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+}
+.ox-topic {
+  margin-top: 4px;
+  color: var(--text-2);
+  font-size: 13px;
+}
+.ox-card.t-bad .ox-topic,
+.ox-card.t-warn .ox-topic {
+  color: var(--tone);
+}
+.ox-actual {
+  margin: 8px 0 0;
+  color: var(--text-2);
+  font-size: 13px;
+}
+.ox-asks {
+  display: grid;
+  gap: 6px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+.ox-asks-title {
+  color: var(--text-3);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.ox-ask {
+  display: flex;
+  gap: 9px;
+  align-items: flex-start;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  font-weight: 500;
+}
+.ox-ask-mark {
+  flex: none;
+  width: 15px;
+  height: 15px;
+  margin-top: 2px;
+  border: 1.5px solid var(--text-3);
+  border-radius: 50%;
+}
+.ox-ask.asked {
+  color: var(--text-3);
+  text-decoration: line-through;
+}
+.ox-ask.asked .ox-ask-mark {
+  border-color: var(--ok);
+  background: var(--ok);
+}
+.ox-evidence {
+  margin-top: 10px;
+  color: var(--text-2);
+  font-size: 12.5px;
+}
+.ox-evidence summary {
+  cursor: pointer;
+  color: var(--text-3);
+}
+.ox-evidence table {
+  width: 100%;
+  margin-top: 6px;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+.ox-evidence th,
+.ox-evidence td {
+  padding: 4px 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  font-weight: 400;
+}
+.ox-evidence th {
+  color: var(--text-3);
+}
+.ox-evidence td:last-child,
+.ox-evidence th:last-child {
+  text-align: right;
+}
+.ox-links {
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 4px;
+}
+.ox-links a {
+  color: var(--accent);
+  text-decoration: none;
+}
+.ox-links span {
+  margin-left: 6px;
+  color: var(--text-3);
+}
+
+.ox-guard,
+.ox-line-guard {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  color: var(--text-3);
+  font-size: 12.5px;
+}
+.ox-guard {
+  padding: 2px 4px;
+}
+.ox-guard b {
+  color: var(--text-2);
+  font-weight: 600;
+}
+.ox-shield {
+  flex: none;
+  display: inline-flex;
+  width: 14px;
+  height: 14px;
+  margin-top: 2px;
+}
+
+.ox-line {
+  display: flex;
+  gap: 10px;
+}
+.ox-line p {
+  margin: 2px 0 0;
+}
+.ox-line.speaking p {
+  color: var(--text-2);
+}
+.ox-line-who {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  color: var(--text-3);
+  font-size: 12px;
+}
+.ox-line-who b {
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+}
+.ox-line-who time {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+}
+.ox-line-guard {
+  margin-top: 4px;
+}
+
+/* ---------- control bar under the window (demo and live inputs; not part of the product UI) ---------- */
+.ox-bar {
+  flex: none;
+  display: grid;
+  gap: 8px;
+  padding: 10px 20px 12px;
+  border-top: 1px solid var(--line);
+  background: #0a0f12;
+  color: var(--text-2);
+  font-size: 12.5px;
+}
+.ox-bar-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+}
+.ox-bar button,
+.ox-bar input,
+.ox-bar select {
+  height: 28px;
+  padding: 0 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+}
+.ox-bar button.primary {
+  border-color: transparent;
+  background: var(--text);
+  color: var(--bg);
+  font-weight: 600;
+}
+.ox-bar button[aria-pressed="true"] {
+  border-color: transparent;
+  background: var(--bad);
+  color: #fff;
+}
+.ox-bar button:disabled {
+  opacity: 0.4;
+}
+.ox-bar .chip {
+  height: 24px;
+  padding: 0 10px;
+  color: var(--text-2);
+}
+.ox-bar form {
+  display: flex;
+  flex: 1;
+  gap: 8px;
+  min-width: 240px;
+}
+.ox-bar input {
+  flex: 1;
+  min-width: 0;
+}
+.ox-bar .grow {
+  flex: 1;
+  min-width: 120px;
+}
+.ox-bar .tag {
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--ok) 18%, transparent);
+  color: var(--ok);
+  font-weight: 600;
+}
+
+/* ---------- narrow window: the call becomes a strip above the panel ---------- */
+@media (max-width: 860px) {
+  .ox {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+  .ox-stage {
+    padding: 12px 14px 10px;
+    gap: 10px;
+  }
+  .ox-grid,
+  .ox-grid[data-count] {
+    flex: none;
+    grid-template-columns: repeat(auto-fit, minmax(70px, 1fr));
+    grid-auto-rows: 64px;
+  }
+  .ox-tile {
+    min-height: 0;
+  }
+  .ox-avatar {
+    width: 32px;
+    font-size: 14px;
+  }
+  .ox-name small,
+  .ox-tile-dots {
+    display: none;
+  }
+  .ox-name {
+    left: 4px;
+    bottom: 4px;
+    padding: 0 5px;
+    font-size: 10.5px;
+  }
+  .ox-panel {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+  .ox-summary {
+    padding: 14px 14px 10px;
+  }
+  .ox-headline {
+    font-size: 28px;
+  }
+  .ox-tabs,
+  .ox-list {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+}
+
+@keyframes ox-pulse {
+  50% { opacity: 0.35; }
+}
+@keyframes ox-wave {
+  0%, 100% { transform: scaleY(0.35); }
+  50% { transform: scaleY(1); }
+}
+@keyframes ox-spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes ox-in {
+  from { transform: translateY(-8px); }
+}
+@keyframes ox-flash {
+  0% { box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 60%, transparent); }
+  100% { box-shadow: 0 0 0 3px transparent; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ox *,
+  .ox-card {
+    animation: none !important;
+  }
+}

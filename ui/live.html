@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sverka — live mode</title>
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+      html,
+      body {
+        height: 100%;
+        margin: 0;
+      }
+      body {
+        display: flex;
+        flex-direction: column;
+        background: #f2f2f4;
+      }
+      #app {
+        flex: 1;
+        min-height: 0;
+      }
+      /* Live-mode bar: where lines come from. Not part of the window. */
+      .live-bar {
+        flex: none;
+        display: grid;
+        gap: 8px;
+        padding: 10px 14px 12px;
+        background: #e9e9ec;
+        border-top: 0.5px solid rgb(0 0 0 / 0.12);
+        font: 12px/1.3 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+        color: rgb(0 0 0 / 0.6);
+      }
+      .live-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 6px 8px;
+      }
+      .live-bar button,
+      .live-bar input {
+        height: 28px;
+        border: 0;
+        border-radius: 999px;
+        font: inherit;
+      }
+      .live-bar button {
+        padding: 0 12px;
+        background: rgb(120 120 128 / 0.16);
+        color: rgb(0 0 0 / 0.85);
+        font-weight: 500;
+      }
+      .live-bar button.primary {
+        background: #007aff;
+        color: #fff;
+      }
+      .live-bar button[aria-pressed="true"] {
+        background: #ff3b30;
+        color: #fff;
+      }
+      .live-bar button:disabled {
+        opacity: 0.4;
+      }
+      .live-bar .chip {
+        height: 24px;
+        padding: 0 10px;
+        background: #fff;
+        box-shadow: 0 0 0 0.5px rgb(0 0 0 / 0.12);
+        font-weight: 400;
+      }
+      .live-bar form {
+        display: flex;
+        flex: 1;
+        gap: 8px;
+        min-width: 240px;
+      }
+      .live-bar input {
+        flex: 1;
+        min-width: 0;
+        padding: 0 12px;
+        background: #fff;
+        box-shadow: 0 0 0 0.5px rgb(0 0 0 / 0.16);
+        color: #000;
+      }
+      .live-bar .tag {
+        padding: 2px 7px;
+        border-radius: 5px;
+        background: rgb(52 199 89 / 0.2);
+        color: #1a6b2f;
+        font-weight: 600;
+      }
+      .live-status {
+        flex: 1;
+        min-width: 120px;
+      }
+    </style>
+  </head>
+  <body>
+    <!--
+      Live mode: the same window, but the lines are real.
+      Audio → ElevenLabs Scribe (text) → guardrails → Convex (storage and sync) → Exa (check against open sources).
+      The offline mock is index.html.
+    -->
+    <div id="app"></div>
+
+    <footer class="live-bar">
+      <div class="live-row">
+        <span class="tag">Live</span>
+        <button id="live-demo" class="primary">Start demo call</button>
+        <button id="live-mic" aria-pressed="false">Microphone</button>
+        <span class="live-status" id="live-status" role="status">Press “Start demo call”, turn on the microphone or type a line.</span>
+      </div>
+      <div class="live-row">
+        <form id="live-form">
+          <input id="live-text" autocomplete="off" maxlength="600" placeholder="Type a line, e.g. “The world population is about six billion”" aria-label="Typed line" />
+          <button>Say</button>
+        </form>
+      </div>
+      <div class="live-row" id="live-examples" aria-label="Example lines">
+        <span>Examples:</span>
+      </div>
+    </footer>
+
+    <audio id="live-audio" hidden></audio>
+
+    <script src="vendor/convex.browser.js"></script>
+    <script src="config.js"></script>
+    <script src="app.js"></script>
+    <script src="live.js"></script>
+  </body>
+</html>

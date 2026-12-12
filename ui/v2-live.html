@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>OrbitX — v2 live</title>
+    <link rel="stylesheet" href="v2/styles.css" />
+  </head>
+  <body>
+    <!--
+      v2 UI in live mode. Same chain as live.html (live.js is shared):
+      audio → ElevenLabs Scribe → guardrails → Convex → Exa (check against open sources).
+      Live mode has no company-data source: claims about the speaker's own company come back as Unverifiable.
+    -->
+    <div id="app"></div>
+
+    <footer class="ox-bar">
+      <div class="ox-bar-row">
+        <span class="tag">Live</span>
+        <button id="live-demo" class="primary">Start demo call</button>
+        <button id="live-mic" aria-pressed="false">Microphone</button>
+        <span class="grow" id="live-status" role="status">Press “Start demo call”, turn on the microphone or type a line.</span>
+      </div>
+      <div class="ox-bar-row">
+        <form id="live-form">
+          <input id="live-text" autocomplete="off" maxlength="600" placeholder="Type a line, e.g. “The maximum GDPR fine is 1% of revenue”" aria-label="Typed line" />
+          <button>Say</button>
+        </form>
+      </div>
+      <div class="ox-bar-row" id="live-examples" aria-label="Example lines">
+        <span>Examples:</span>
+      </div>
+    </footer>
+
+    <audio id="live-audio" hidden></audio>
+
+    <script src="vendor/convex.browser.js"></script>
+    <script src="config.js"></script>
+    <script src="v2/app.js"></script>
+    <script src="live.js"></script>
+  </body>
+</html>

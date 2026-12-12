@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sverka</title>
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+      html,
+      body {
+        height: 100%;
+        margin: 0;
+      }
+      body {
+        display: flex;
+        flex-direction: column;
+        background: #f2f2f4;
+      }
+      #app {
+        flex: 1;
+        min-height: 0;
+      }
+      .demo-bar {
+        flex: none;
+        padding: 8px 14px;
+        background: #e9e9ec;
+        border-top: 0.5px solid rgb(0 0 0 / 0.12);
+      }
+      .demo-bar .spacer {
+        flex: 1;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- The whole window. The same window on a Mac desktop next to the call: desktop.html -->
+    <div id="app"></div>
+
+    <footer class="demo-bar">
+      <span class="demo-tag">Demo</span>
+      <span>Lines, figures and checks are pre-recorded</span>
+      <span class="spacer"></span>
+      <button id="demo-toggle">Pause</button>
+      <button id="demo-restart">Restart</button>
+      <button id="demo-all">Show all</button>
+      <select id="demo-speed" aria-label="Speed">
+        <option value="1">1×</option>
+        <option value="2">2×</option>
+        <option value="4">4×</option>
+      </select>
+    </footer>
+
+    <script src="mock.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

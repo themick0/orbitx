@@ -1,0 +1,281 @@
+/* Mock-up of a Mac desktop with a call window. For the demo only: the product itself is in styles.css. */
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  background: #0b1020;
+  overflow: hidden;
+}
+.stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+.desktop {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 1440px;
+  height: 900px;
+  transform-origin: center;
+  overflow: hidden;
+  font: 13px/1.3 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  /* Wallpaper: soft waves of colour */
+  background:
+    radial-gradient(900px 620px at 12% 108%, #ffb26b 0%, transparent 60%),
+    radial-gradient(1000px 700px at 96% -8%, #7ad7ff 0%, transparent 62%),
+    radial-gradient(820px 620px at 62% 112%, #ff7eb6 0%, transparent 58%),
+    radial-gradient(760px 520px at 30% 18%, #6f7dff 0%, transparent 65%),
+    linear-gradient(160deg, #2b3fb8 0%, #3a67d8 45%, #5aa9e6 100%);
+}
+
+/* Menu bar: transparent in macOS 26 */
+.menubar {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 0 16px;
+  color: #fff;
+  text-shadow: 0 0 6px rgb(0 0 0 / 0.25);
+}
+.menubar .apple {
+  font-size: 16px;
+}
+.menubar b {
+  font-weight: 700;
+}
+.menubar-right {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.menubar-app {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.menubar-app i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #ff453a;
+}
+
+.lights {
+  display: flex;
+  gap: 8px;
+}
+.lights i {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+.lights i:nth-child(1) {
+  background: #ff5f57;
+}
+.lights i:nth-child(2) {
+  background: #febc2e;
+}
+.lights i:nth-child(3) {
+  background: #28c840;
+}
+
+/* Call window */
+.call {
+  position: absolute;
+  left: 48px;
+  top: 58px;
+  width: 984px;
+  height: 668px;
+  display: flex;
+  flex-direction: column;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #1a1a1c;
+  color: #fff;
+  box-shadow:
+    0 0 0 0.5px rgb(0 0 0 / 0.5),
+    0 26px 60px rgb(0 0 0 / 0.4);
+}
+.call-title {
+  position: relative;
+  flex: none;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  color: rgb(255 255 255 / 0.85);
+}
+.call-title .lights {
+  position: absolute;
+  left: 14px;
+}
+.call-rec {
+  position: absolute;
+  left: 86px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 500;
+  color: rgb(255 255 255 / 0.6);
+}
+.call-rec i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #ff453a;
+}
+.call-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  grid-template-rows: 1fr 1fr;
+  gap: 8px;
+  padding: 4px 12px 8px;
+}
+.tile {
+  position: relative;
+  grid-column: span 2;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: #2a2a2e;
+  outline: 3px solid transparent;
+  outline-offset: -3px;
+  transition: outline-color 0.15s;
+}
+.tile:nth-child(4) {
+  grid-column: 2 / span 2;
+}
+.tile.speaking {
+  outline-color: #30d158;
+}
+.tile .mono {
+  display: grid;
+  place-items: center;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  background: linear-gradient(180deg, var(--a), var(--b));
+  font-size: 34px;
+  font-weight: 600;
+}
+.tile .name {
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: rgb(0 0 0 / 0.5);
+  font-size: 12px;
+}
+.call-bar {
+  flex: none;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 26px;
+  padding: 0 16px;
+  font-size: 11px;
+  color: rgb(255 255 255 / 0.75);
+}
+.ctl {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+.ctl i {
+  width: 22px;
+  height: 22px;
+  border-radius: 7px;
+  background: rgb(255 255 255 / 0.2);
+}
+.ctl.share i {
+  background: #30d158;
+}
+.end {
+  margin-left: 20px;
+  padding: 7px 14px;
+  border-radius: 8px;
+  background: #ff453a;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* Sverka window: on the right, slightly overlapping the call window */
+.panel {
+  position: absolute;
+  left: 1008px;
+  top: 46px;
+  width: 400px;
+  height: 772px;
+}
+
+/* Dock */
+.dock {
+  position: absolute;
+  left: 50%;
+  bottom: 8px;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 9px;
+  border-radius: 24px;
+  background: rgb(255 255 255 / 0.22);
+  -webkit-backdrop-filter: blur(30px) saturate(180%);
+  backdrop-filter: blur(30px) saturate(180%);
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 0.3),
+    0 10px 30px rgb(0 0 0 / 0.2);
+}
+.dock i {
+  position: relative;
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--c) 70%, #fff), var(--c));
+  box-shadow: inset 0 0 0 0.5px rgb(255 255 255 / 0.4);
+}
+.dock i.running::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -6px;
+  width: 4px;
+  height: 4px;
+  margin-left: -2px;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.85);
+}
+.dock span {
+  width: 1px;
+  height: 40px;
+  background: rgb(255 255 255 / 0.35);
+}
+
+/* Demo controls: a glass capsule in the corner, not part of the product */
+.demo-float {
+  position: absolute;
+  left: 48px;
+  bottom: 22px;
+  padding: 6px 8px;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.6);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  backdrop-filter: blur(24px) saturate(180%);
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 0.4),
+    0 8px 24px rgb(0 0 0 / 0.18);
+}

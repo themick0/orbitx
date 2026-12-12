@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>OrbitX — v2 (scripted demo)</title>
+    <link rel="stylesheet" href="v2/styles.css" />
+  </head>
+  <body>
+    <!--
+      v2 UI on a scripted call (v2/mock.js): no network, no keys.
+      The same UI on real audio and real checks is v2-live.html. The v1 window is index.html.
+    -->
+    <div id="app"></div>
+
+    <footer class="ox-bar">
+      <div class="ox-bar-row">
+        <span>Scripted demo · sample data</span>
+        <span class="grow"></span>
+        <button id="demo-toggle">Pause</button>
+        <button id="demo-restart">Restart</button>
+        <button id="demo-all">Show all</button>
+        <select id="demo-speed" aria-label="Speed">
+          <option value="1">1×</option>
+          <option value="2">2×</option>
+          <option value="4">4×</option>
+        </select>
+      </div>
+    </footer>
+
+    <script src="v2/mock.js"></script>
+    <script src="v2/app.js"></script>
+  </body>
+</html>

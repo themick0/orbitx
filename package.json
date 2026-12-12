@@ -1,0 +1,17 @@
+{
+  "name": "sverka",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "deploy": "convex dev --once",
+    "dev": "convex dev",
+    "demo:audio": "bun scripts/make-demo-call.ts",
+    "ui": "python3 -m http.server 4317 --bind 127.0.0.1 --directory ui"
+  },
+  "dependencies": {
+    "convex": "^1.17.0"
+  },
+  "devDependencies": {
+    "typescript": "^7.0.2"
+  }
+}

@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sverka — on the desktop during a call</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="desktop.css" />
+  </head>
+  <body>
+    <!--
+      MOCK-UP. The Mac desktop and the call window are drawn for the demo: this is not the real Zoom and not a screenshot.
+      The only real thing here is the Sverka window on the right — the same interface as in index.html, shown as a floating panel.
+    -->
+    <div class="stage">
+      <div class="desktop" id="desktop">
+        <div class="menubar">
+          <b>zoom.us</b><span>Meeting</span><span>Edit</span><span>View</span><span>Window</span><span>Help</span>
+          <span class="menubar-right">
+            <span class="menubar-app" title="Sverka is running"><i></i>Sverka</span>
+            <span id="menubar-clock"></span>
+          </span>
+        </div>
+
+        <!-- Call window (mock) -->
+        <div class="call">
+          <div class="call-title">
+            <div class="lights"><i></i><i></i><i></i></div>
+            <span>Zoom — Executive meeting</span>
+            <span class="call-rec"><i></i>Recording and transcribing</span>
+          </div>
+          <div class="call-grid" id="call-grid">
+            <div class="tile" data-id="sergey" style="--a:#5ac8fa;--b:#007aff"><span class="mono">SV</span><span class="name">Sergey Volkov (you)</span></div>
+            <div class="tile" data-id="igor" style="--a:#ffb340;--b:#ff6b00"><span class="mono">IS</span><span class="name">Igor Sokolov</span></div>
+            <div class="tile" data-id="anna" style="--a:#63e6be;--b:#0ca678"><span class="mono">AB</span><span class="name">Anna Belova</span></div>
+            <div class="tile" data-id="marina" style="--a:#da8fff;--b:#8944ab"><span class="mono">MO</span><span class="name">Marina Orlova</span></div>
+            <div class="tile" data-id="oleg" style="--a:#ff8fa3;--b:#d6336c"><span class="mono">OT</span><span class="name">Oleg Tarasov</span></div>
+          </div>
+          <div class="call-bar">
+            <span class="ctl"><i></i>Audio</span>
+            <span class="ctl"><i></i>Video</span>
+            <span class="ctl"><i></i>Participants · 5</span>
+            <span class="ctl"><i></i>Chat</span>
+            <span class="ctl share"><i></i>Share</span>
+            <span class="ctl"><i></i>Reactions</span>
+            <span class="end">End</span>
+          </div>
+        </div>
+
+        <!-- Sverka window: a floating panel on top of the call -->
+        <div class="panel"><div id="app" class="glass chrome"></div></div>
+
+        <div class="dock" aria-hidden="true">
+          <i style="--c:#3b82f6"></i><i style="--c:#22c55e"></i><i style="--c:#f59e0b"></i><i style="--c:#0ea5e9"></i><i style="--c:#ef4444"></i><i style="--c:#8b5cf6"></i>
+          <span></span>
+          <i style="--c:#2d8cff" class="running"></i><i style="--c:#111827" class="running"></i>
+        </div>
+
+        <div class="demo-bar demo-float">
+          <span class="demo-tag">Demo</span>
+          <button id="demo-toggle">Pause</button>
+          <button id="demo-restart">Restart</button>
+          <button id="demo-all">Show all</button>
+          <select id="demo-speed" aria-label="Speed">
+            <option value="1">1×</option>
+            <option value="2">2×</option>
+            <option value="4">4×</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <script src="mock.js"></script>
+    <script src="app.js"></script>
+    <script>
+      // The mock-up is drawn at 1440×900 and scaled to fit the browser window.
+      const desktop = document.getElementById("desktop");
+      function fit() {
+        const scale = Math.min(innerWidth / 1440, innerHeight / 900);
+        desktop.style.transform = `translate(-50%, -50%) scale(${scale})`;
+      }
+      addEventListener("resize", fit);
+      fit();
+
+      document.getElementById("menubar-clock").textContent = new Date().toLocaleString("en-US", { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+
+      // Whoever is speaking is highlighted in the call window, as in a real meeting.
+      const tiles = document.getElementById("call-grid");
+      addEventListener("callcheck:event", (e) => {
+        const ev = e.detail;
+        if (ev.type !== "partial" && ev.type !== "utterance" && ev.type !== "reset") return;
+        for (const t of tiles.children) t.classList.toggle("speaking", ev.type === "partial" && t.dataset.id === ev.utterance.speaker);
+      });
+    </script>
+  </body>
+</html>
